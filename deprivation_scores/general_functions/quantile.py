@@ -1,7 +1,6 @@
 from typing import Literal, Optional
 import math
 
-
 QUANTILE_NAMES = {
     2: "median",
     3: "tertile",
@@ -58,13 +57,14 @@ def quantile_for_rank(
     else:
         raise ValueError("No country supplied")
 
-    quantile_limit = country_rank / int(requested_quantile)
+    # Ranks start at one. An exact cut-off belongs to the lower band.
+    data_quantile = math.ceil(rank * int(requested_quantile) / country_rank)
 
     return {
         "rank": rank,
         "requested_quantile": int(requested_quantile),
         "requested_quantile_name": QUANTILE_NAMES.get(int(requested_quantile)),
-        "data_quantile": math.floor(rank / quantile_limit) + 1,
+        "data_quantile": data_quantile,
         "country": country,
         "year": year,
         "error": None,
